@@ -39,8 +39,21 @@ But we can also set up ssh key pair for easy login
 
 # ANSIBLE
 
+Create a new folder under your DevOpsProject named ansible and create two files ie myhosts and playbook1.yaml (both present in github repo)
 
+Install ansible sudo apt install ansible
 
+cd into ansible directory and run 
+
+TEST ANSIBLE 
+
+` ansible nodes -i myhosts -m command -a hostname`
+
+INSTALL PYTHON on all nodes
+
+`ansible nodes -i myhosts -m command -a 'sudo apt-get -y install python-simplejson'`
+
+Run the ansible playbook
 
 
 
