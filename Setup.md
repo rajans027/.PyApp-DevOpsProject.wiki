@@ -26,6 +26,19 @@ copy the host file from our repo to add info about the nodes in `/etc/hosts`
 
 192.168.56.4 node3
 
+If we use `ssh vagrant@node1`, we should be able to ssh into _node1 _from _control_ using the default vagrant password
+
+But we can also set up ssh key pair for easy login
+
+* first we generate the ssh key pair using 
+
+`ssh-keygen`
+
+`ssh-copy-id node1 && ssh-copy-id node2 && ssh-copy-id node3`
+
+
+
+
 
 
 
