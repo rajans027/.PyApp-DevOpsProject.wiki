@@ -39,7 +39,7 @@ But we can also set up ssh key pair for easy login
 
 # ANSIBLE
 
-Create a new folder under your DevOpsProject named ansible and create two files ie myhosts and playbook1.yaml (both present in github repo)
+Create a new folder under your DevOpsProject named ansible and create two files ie myhosts and playbook1.yaml 
 
 Install ansible sudo apt install ansible
 
