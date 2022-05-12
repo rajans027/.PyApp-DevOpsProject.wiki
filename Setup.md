@@ -58,6 +58,16 @@ INSTALL PYTHON on all nodes
 `ansible-playbook -i myhosts -K playbook1.yaml`
 
 
+# CONTAINERIZING WITH DOCKER
+
+create a new directory Docker, create a docker file, requirements.txt, Docker-compose.yml and app.py
+
+Test docker-compose app
+
+`docker-compose up` in the directory where the dockerfile is present
+
+
+
 
 
 
