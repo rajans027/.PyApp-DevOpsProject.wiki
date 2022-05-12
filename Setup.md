@@ -53,8 +53,9 @@ INSTALL PYTHON on all nodes
 
 `ansible nodes -i myhosts -m command -a 'sudo apt-get -y install python-simplejson'`
 
-Run the ansible playbook
+**Run the ansible playbook to install Docker on all the nodes**
 
+`ansible-playbook -i myhosts -K playbook1.yaml`
 
 
 
