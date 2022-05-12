@@ -15,12 +15,15 @@ provisioned servers will show up in virtualbox
 In order to ssh into any vm we have just provisioned, use `vagrant ssh control` control is the name of our node
 
 # Managing server config using ansible
-copy the host file from our repo to add info about the nodes in `/etc/hosts'
+copy the host file from our repo to add info about the nodes in `/etc/hosts`
 
 
 192.168.56.1 control
+
 192.168.56.2 node1
+
 192.168.56.3 node2
+
 192.168.56.4 node3
 
 
