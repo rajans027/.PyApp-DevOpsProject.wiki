@@ -37,6 +37,8 @@ But we can also set up ssh key pair for easy login
 `ssh-copy-id node1 && ssh-copy-id node2 && ssh-copy-id node3`
 
 
+# ANSIBLE
+
 
 
 
