@@ -60,11 +60,16 @@ INSTALL PYTHON on all nodes
 
 # CONTAINERIZING WITH DOCKER
 
-create a new directory Docker, create a docker file, requirements.txt, Docker-compose.yml and app.py
+create a new directory Docker on node1, create a docker file, requirements.txt, Docker-compose.yml and app.py (present in the git repo)
 
 Test docker-compose app
 
-`docker-compose up` in the directory where the dockerfile is present
+`docker-compose up` in the directory where the docker file is present, a docker container should start running and we can check it using `docker ps` or using curl node1:port
+
+
+# Container orchestration using Docker swarm
+
+We will run this docker container on all three 
 
 
 
