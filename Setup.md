@@ -69,10 +69,38 @@ Test docker-compose app
 
 # Container orchestration using Docker swarm
 
-We will run this docker container on all three 
+We will run this docker container on all three nodes
+
+First, install docker swarm using the ansible-swarm-playbook for docker swarm (again present in Github repo, forked from another project)
+This should create a new folder for this playbook and we will add our nodes in myhosts file for this playbook. 
+
+myhosts file for ansible-swarm-playbook should look like this
+
+[control]
+control
+
+[nodes]
+node1
+node2
+node3
+
+[manager]
+node1
+
+[worker]
+node2
+node3
 
 
 
 
+`ansible-playbook -i myhosts -K swarm.yml`
 
+Note- if you run into an error at this stage, make sure you change the ip address/ or the network adapter it points to what your node has in the swarm.yml file. 
+And now the container should be running across all three nodes. We can look at the list using `docker node ls` , status, leader, hostname can be viewed using this. 
+
+Take down the docker container we previously ran in vagrant/docker/ directory and rm the docker container as we now have it running on the swarm. 
+`Docker stop "id"`
+
+`Docker rm "id"'
 
