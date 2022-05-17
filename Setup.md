@@ -114,3 +114,14 @@ Now to review everything in action we can use
 To scale it further, lets say upto 6 replications
 
 `docker service scale "appname=6"`
+
+If you curl the node1 with port 5000. It will give you a different hostname (as per our app.py)
+
+vagrant@node1:~$ curl node1:5000
+Hello World! I am 853b8f4f890f
+vagrant@node1:~$ curl node1:5000
+Hello World! I am a4bb6d11348d
+vagrant@node1:~$ curl node1:5000
+Hello World! I am c61af8c87f9d
+vagrant@node1:~$ curl node1:5000
+Hello World! I am 832f059660a0
