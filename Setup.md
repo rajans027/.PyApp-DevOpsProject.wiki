@@ -8,15 +8,14 @@ Welcome to the DevOpsProject wiki!
 
 # Provision servers (vms) using vagrant
 
-Cloned my git repo for this lab and ran `vagrant up` command on the terminal within the directory where the vagrantfile is present
-provisioned servers will show up in virtualbox
+Clone the git repo for this lab and ran the `vagrant up` command on the terminal within the directory where the vagrantfile is present. The provisioned servers will show up in VirtualBox one by one. Choose the ip subnet of your choice and designate them to the respective nodes
 
 
-In order to ssh into any vm we have just provisioned, use `vagrant ssh control` control is the name of our node
+In order to ssh into any vm we have just provisioned, use `vagrant ssh _control_` ( here _control _ is the name of the node)
 
 # Managing server config using ansible
-copy the host file from our repo to add info about the nodes in `/etc/hosts`
 
+On the Control node add info about the nodes in `/etc/hosts` file
 
 192.168.56.1 control
 
@@ -40,16 +39,17 @@ But we can also set up ssh key pair for easy login
 # ANSIBLE
 
 Create a new folder under your DevOpsProject named ansible and create two files ie myhosts and playbook1.yaml 
+> myhosts contains the info about the nodes on which the playbook will take effect
 
-Install ansible sudo apt install ansible
+Install ansible `sudo apt install ansible`
 
 cd into ansible directory and run 
 
-TEST ANSIBLE 
+* TEST ANSIBLE to do a quick test
 
-` ansible nodes -i myhosts -m command -a hostname`
+`ansible nodes -i myhosts -m command -a hostname`
 
-INSTALL PYTHON on all nodes
+* INSTALL PYTHON on all nodes
 
 `ansible nodes -i myhosts -m command -a 'sudo apt-get -y install python-simplejson'`
 
@@ -60,7 +60,7 @@ INSTALL PYTHON on all nodes
 
 # CONTAINERIZING WITH DOCKER
 
-create a new directory Docker on node1, create a docker file, requirements.txt, Docker-compose.yml and app.py (present in the git repo)
+Create a new directory Docker on node1, create a docker file, requirements.txt, Docker-compose.yml and app.py (present in the git repo)
 
 Test docker-compose app
 
@@ -93,14 +93,23 @@ node3
 
 
 
-
 `ansible-playbook -i myhosts -K swarm.yml`
 
-Note- if you run into an error at this stage, make sure you change the ip address/ or the network adapter it points to what your node has in the swarm.yml file. 
-And now the container should be running across all three nodes. We can look at the list using `docker node ls` , status, leader, hostname can be viewed using this. 
+Note- if you run into an error at this stage, make sure you change the ip address/ or the network adapter it points to what your node has in the swarm.yml file. Error details should help narrow down the issue.
 
-Take down the docker container we previously ran in vagrant/docker/ directory and rm the docker container as we now have it running on the swarm. 
+And now the container should be running across all three nodes. We can look at the list using `docker node ls`, status, leader, the hostname can be viewed using docker node ls. 
+
+Takedown the docker container we previously ran in vagrant/docker/ directory and rm the docker container as we now have it running on the swarm. 
 `Docker stop "id"`
 
 `Docker rm "id"'
 
+Now to review everything in action we can use
+
+`docker stack ls`
+NAME      SERVICES   ORCHESTRATOR
+myapp     1          Swarm
+
+To scale it further
+
+`docker service scale "appname"`to see further info on the docker swarm in action
