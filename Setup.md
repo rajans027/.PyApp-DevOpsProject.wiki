@@ -107,9 +107,10 @@ Takedown the docker container we previously ran in vagrant/docker/ directory and
 Now to review everything in action we can use
 
 `docker stack ls`
-NAME      SERVICES   ORCHESTRATOR
-myapp     1          Swarm
 
-To scale it further
+`NAME      SERVICES   ORCHESTRATOR`
+`myapp     1          Swarm`
 
-`docker service scale "appname"`to see further info on the docker swarm in action
+To scale it further, lets say upto 6 replications
+
+`docker service scale "appname=6"`
